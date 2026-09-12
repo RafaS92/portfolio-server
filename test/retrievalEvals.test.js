@@ -8,7 +8,7 @@ import {
 test("retrieval evaluations reference valid same-language chunks", () => {
   const evaluations = loadRetrievalEvals();
 
-  assert.equal(evaluations.cases.length, 94);
+  assert.equal(evaluations.cases.length, 96);
 });
 
 test("positive retrieval evaluations are balanced by language", () => {
@@ -22,8 +22,8 @@ test("positive retrieval evaluations are balanced by language", () => {
     (evaluation) => evaluation.locale === "es",
   );
 
-  assert.equal(englishCases.length, 46);
-  assert.equal(spanishCases.length, 46);
+  assert.equal(englishCases.length, 47);
+  assert.equal(spanishCases.length, 47);
 });
 
 test("project retrieval evaluations cover all projects in both languages", () => {
@@ -31,12 +31,12 @@ test("project retrieval evaluations cover all projects in both languages", () =>
     (evaluation) => evaluation.category === "project",
   );
 
-  assert.equal(projectCases.length, 30);
+  assert.equal(projectCases.length, 32);
   assert.equal(
     new Set(
       projectCases.flatMap((evaluation) => evaluation.expectedChunkIds),
     ).size,
-    30,
+    32,
   );
 });
 

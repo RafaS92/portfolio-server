@@ -488,6 +488,7 @@ test("project recommendations follow archiveOrder instead of similarity", () => 
   });
   const hits = [
     projectHit("rafaglot", 0.99),
+    projectHit("rafaBot", 0.97),
     projectHit("eo-pages", 0.71),
     projectHit("scraper", 0.82),
     { id: "profile-en", item_id: "profile", content_type: "profile", score: 1 },
@@ -497,7 +498,7 @@ test("project recommendations follow archiveOrder instead of similarity", () => 
 
   assert.deepEqual(
     retrievalPolicy.prioritizeProjectHitsByArchiveOrder(hits).map((hit) => hit.item_id),
-    ["loadbalancer", "scraper", "website-creation-workflow", "rafaglot"],
+    ["loadbalancer", "scraper", "website-creation-workflow", "rafaBot"],
   );
 });
 
@@ -581,7 +582,7 @@ test("project discovery retrieves wider candidates and gives generation the four
     "loadbalancer",
     "scraper",
     "website-creation-workflow",
-    "rafaglot",
+    "rafaBot",
   ];
   const retrievedHits = [...rankedIds].reverse().map((itemId, index) => ({
     id: `${itemId}-overview-en`,

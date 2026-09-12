@@ -73,12 +73,12 @@
       "category": "projects",
       "question": "Which projects from Rafa's portfolio should I explore first?",
       "expectedSourceIds": ["loadbalancer-overview-en"],
-      "expectedProjectOrder": ["loadbalancer", "scraper", "website-creation-workflow", "rafaglot"],
+      "expectedProjectOrder": ["loadbalancer", "scraper", "website-creation-workflow", "rafaBot"],
       "requiredConcepts": [
         { "label": "Load Balancer", "anyOf": ["Load Balancer"] },
         { "label": "Scraper", "anyOf": ["Scraper"] },
         { "label": "Website Creation Workflow", "anyOf": ["Website Creation Workflow"] },
-        { "label": "RafaGlot", "anyOf": ["RafaGlot"] }
+        { "label": "RafaBot", "anyOf": ["RafaBot"] }
       ],
       "expectsFallback": false
     },
@@ -203,12 +203,12 @@
       "judge": true,
       "question": "¿Qué proyectos del portafolio de Rafa debería explorar primero?",
       "expectedSourceIds": ["loadbalancer-overview-es"],
-      "expectedProjectOrder": ["loadbalancer", "scraper", "website-creation-workflow", "rafaglot"],
+      "expectedProjectOrder": ["loadbalancer", "scraper", "website-creation-workflow", "rafaBot"],
       "requiredConcepts": [
         { "label": "Load Balancer", "anyOf": ["Load Balancer"] },
         { "label": "Scraper", "anyOf": ["Scraper"] },
         { "label": "Website Creation Workflow", "anyOf": ["Flujo de Creación de Sitios Web", "Website Creation Workflow"] },
-        { "label": "RafaGlot", "anyOf": ["RafaGlot"] }
+        { "label": "RafaBot", "anyOf": ["RafaBot"] }
       ],
       "expectsFallback": false
     },

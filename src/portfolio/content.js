@@ -9,6 +9,7 @@ const CONTENT_TYPES = new Set([
   "skill",
 ]);
 export const SUPPORTED_LOCALES = Object.freeze(["en", "es"]);
+const ITEM_ID_PATTERN = /^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/;
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const portfolioUrl = new URL("../../content/portfolio.json", import.meta.url);
 
@@ -43,7 +44,7 @@ export function validatePortfolio(portfolio) {
   const archiveOrders = new Set();
 
   for (const item of portfolio.items) {
-    assert(ID_PATTERN.test(item.id), `invalid item id "${item.id}"`);
+    assert(ITEM_ID_PATTERN.test(item.id), `invalid item id "${item.id}"`);
     assert(!itemIds.has(item.id), `duplicate item id "${item.id}"`);
     itemIds.add(item.id);
 

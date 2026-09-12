@@ -259,6 +259,20 @@
       "expectedChunkIds": ["website-creation-workflow-overview-es"]
     },
     {
+      "id": "rafabot-project-en",
+      "locale": "en",
+      "category": "project",
+      "question": "Which AI-powered portfolio chatbot helps visitors explore Rafa's experience, skills, and projects?",
+      "expectedChunkIds": ["rafaBot-overview-en"]
+    },
+    {
+      "id": "rafabot-project-es",
+      "locale": "es",
+      "category": "project",
+      "question": "¿Qué chatbot de portafolio impulsado por IA ayuda a explorar la experiencia, habilidades y proyectos de Rafa?",
+      "expectedChunkIds": ["rafaBot-overview-es"]
+    },
+    {
       "id": "rafaglot-project-en",
       "locale": "en",
       "category": "project",

@@ -944,9 +944,27 @@
       ]
     },
     {
-      "id": "rafaglot",
+      "id": "rafaBot",
       "type": "project",
       "archiveOrder": 13,
+      "title": { "en": "RafaBot!", "es": "RafaBot!" },
+      "tags": ["project", "AI", "chatbot", "RAG", "interactive portfolio"],
+      "technologies": ["React", "Node.js", "OpenAI API", "Pinecone"],
+      "sections": [
+        {
+          "id": "overview",
+          "topic": "AI-powered portfolio chatbot and RAG application",
+          "text": {
+            "en": "RafaBot is Rafa's AI-powered chatbot that helps portfolio visitors explore his professional experience, technical skills, projects, and background in an engaging, interactive way. It combines traditional web development with AI and retrieval-augmented generation to demonstrate how conversational interfaces can improve information discovery.",
+            "es": "RafaBot es el chatbot impulsado por IA de Rafa que ayuda a los visitantes de su portafolio a explorar su experiencia profesional, habilidades técnicas, proyectos y trayectoria de una forma atractiva e interactiva. Combina el desarrollo web tradicional con IA y generación aumentada por recuperación para demostrar cómo las interfaces conversacionales pueden mejorar el descubrimiento de información."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rafaglot",
+      "type": "project",
+      "archiveOrder": 14,
       "title": { "en": "RafaGlot!", "es": "RafaGlot!" },
       "tags": ["project", "AI", "translation", "image generation"],
       "technologies": [],

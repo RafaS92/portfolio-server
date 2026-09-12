@@ -40,11 +40,12 @@ test("portfolio knowledge contains Rafa's grounded hiring value proposition", ()
   assert.match(whyHire.text.es, /capacidad de aprendizaje/);
 });
 
-test("portfolio knowledge contains all 15 published project IDs", () => {
+test("portfolio knowledge contains all 16 published project IDs", () => {
   const expectedProjectIds = new Set([
     "loadbalancer",
     "scraper",
     "website-creation-workflow",
+    "rafaBot",
     "rafaglot",
     "eo-pages",
     "chillflix",
@@ -62,7 +63,7 @@ test("portfolio knowledge contains all 15 published project IDs", () => {
     (item) => item.type === "project",
   );
 
-  assert.equal(projectItems.length, 15);
+  assert.equal(projectItems.length, 16);
   assert.deepEqual(
     new Set(projectItems.map((project) => project.id)),
     expectedProjectIds,
@@ -111,8 +112,8 @@ test("every project has a unique archiveOrder importance ranking", () => {
       { id: "loadbalancer", archiveOrder: 10 },
       { id: "scraper", archiveOrder: 11 },
       { id: "website-creation-workflow", archiveOrder: 12 },
-      { id: "rafaglot", archiveOrder: 13 },
-      { id: "eo-pages", archiveOrder: 20 },
+      { id: "rafaBot", archiveOrder: 13 },
+      { id: "rafaglot", archiveOrder: 14 },
     ],
   );
   assert.equal(
@@ -150,7 +151,7 @@ test("chunks have unique stable IDs and retrieval metadata", () => {
   assert.equal(ids.size, chunks.length);
 
   for (const chunk of chunks) {
-    assert.match(chunk.id, /^[a-z0-9-]+-(en|es)$/);
+    assert.match(chunk.id, /^[A-Za-z0-9-]+-(en|es)$/);
     assert.ok(["en", "es"].includes(chunk.locale));
     assert.ok(chunk.itemId);
     assert.ok(chunk.sectionId);
