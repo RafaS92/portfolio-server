@@ -73,7 +73,7 @@
       "category": "projects",
       "question": "Which projects from Rafa's portfolio should I explore first?",
       "expectedSourceIds": ["loadbalancer-overview-en"],
-      "expectedProjectOrder": ["loadbalancer", "scraper", "website-creation-workflow", "rafaBot"],
+      "expectedProjectOrder": ["loadbalancer", "scraper", "rafaBot", "website-creation-workflow"],
       "requiredConcepts": [
         { "label": "Load Balancer", "anyOf": ["Load Balancer"] },
         { "label": "Scraper", "anyOf": ["Scraper"] },
@@ -203,7 +203,7 @@
       "judge": true,
       "question": "¿Qué proyectos del portafolio de Rafa debería explorar primero?",
       "expectedSourceIds": ["loadbalancer-overview-es"],
-      "expectedProjectOrder": ["loadbalancer", "scraper", "website-creation-workflow", "rafaBot"],
+      "expectedProjectOrder": ["loadbalancer", "scraper", "rafaBot", "website-creation-workflow"],
       "requiredConcepts": [
         { "label": "Load Balancer", "anyOf": ["Load Balancer"] },
         { "label": "Scraper", "anyOf": ["Scraper"] },

@@ -419,11 +419,11 @@
           "id": "favorite-portfolio-project",
           "topic": "favorite portfolio project and RafaBot",
           "text": {
-            "en": "One of Rafa's favorite projects is his personal portfolio and RafaBot, an AI-powered chatbot designed to help visitors explore his professional experience, technical skills, projects, and background in an engaging and interactive way. The project combines traditional web development with AI capabilities and serves as both a professional portfolio and a practical demonstration of how conversational AI can improve the way users discover information.",
-            "es": "Uno de los proyectos favoritos de Rafa es su portafolio personal y RafaBot, un chatbot impulsado por IA diseñado para ayudar a los visitantes a explorar su experiencia profesional, habilidades técnicas, proyectos y trayectoria de una manera atractiva e interactiva. El proyecto combina desarrollo web tradicional con capacidades de IA y funciona tanto como portafolio profesional como demostración práctica de cómo la IA conversacional puede mejorar la forma en que los usuarios encuentran información."
+            "en": "One of Rafa's favorite projects is his personal portfolio and RafaBot, a production-ready RAG system that helps visitors explore his professional experience, technical skills, projects, and background. Beyond its conversational interface, the system combines curated knowledge, semantic retrieval, grounded generation, automated evaluations, request safeguards, and resilient failure handling.",
+            "es": "Uno de los proyectos favoritos de Rafa es su portafolio personal y RafaBot, un sistema RAG listo para producción que ayuda a los visitantes a explorar su experiencia profesional, habilidades técnicas, proyectos y trayectoria. Más allá de su interfaz conversacional, el sistema combina conocimiento seleccionado, recuperación semántica, generación fundamentada, evaluaciones automatizadas, protección de solicitudes y manejo resiliente de fallos."
           },
           "technologies": ["AI", "Chatbot", "RAG", "Web Development", "React", "OpenAI APIs"],
-          "tags": ["RafaBot", "portfolio", "AI chatbot", "personal project", "interactive experience"]
+          "tags": ["RafaBot", "portfolio", "RAG system", "personal project", "AI engineering"]
         },
         {
           "id": "personal-motivation",
@@ -926,9 +926,30 @@
       ]
     },
     {
-      "id": "website-creation-workflow",
+      "id": "rafaBot",
       "type": "project",
       "archiveOrder": 12,
+      "title": {
+        "en": "RafaBot: Production-Ready RAG System",
+        "es": "RafaBot: Sistema RAG Listo para Producción"
+      },
+      "tags": ["project", "AI", "RAG", "grounded generation", "evaluations"],
+      "technologies": ["React", "Node.js", "OpenAI API", "Pinecone"],
+      "sections": [
+        {
+          "id": "overview",
+          "topic": "production-ready RAG system architecture",
+          "text": {
+            "en": "RafaBot is more than a portfolio chatbot: it is a production-ready retrieval-augmented generation (RAG) system. Rafa built it with curated knowledge, semantic retrieval through Pinecone, grounded generation through the OpenAI API, automated evaluations, request safeguards, and resilient failure handling so it can deliver accurate, context-aware answers about his work.",
+            "es": "RafaBot es más que un chatbot para un portafolio: es un sistema de generación aumentada por recuperación (RAG) listo para producción. Rafa lo construyó con conocimiento seleccionado, recuperación semántica mediante Pinecone, generación fundamentada mediante la API de OpenAI, evaluaciones automatizadas, protección de solicitudes y manejo resiliente de fallos para ofrecer respuestas precisas y contextualizadas sobre su trabajo."
+          }
+        }
+      ]
+    },
+    {
+      "id": "website-creation-workflow",
+      "type": "project",
+      "archiveOrder": 13,
       "title": { "en": "Website Creation Workflow", "es": "Flujo de Creación de Sitios Web" },
       "tags": ["project", "AI", "workflow", "human review"],
       "technologies": ["Codex", "Google Stitch"],
@@ -937,26 +958,8 @@
           "id": "overview",
           "topic": "approval-based website creation workflow",
           "text": {
-            "en": "Rafa designed a structured, approval-based workflow for creating professional websites with Codex and Google Stitch. It covers client discovery, visual design, technical handoff, development, final quality assurance, human review, and reliable documentation.",
-            "es": "Rafa diseñó un flujo estructurado y basado en aprobaciones para crear sitios web profesionales con Codex y Google Stitch. Incluye descubrimiento del cliente, diseño visual, entrega técnica, desarrollo, control final de calidad, revisión humana y documentación confiable."
-          }
-        }
-      ]
-    },
-    {
-      "id": "rafaBot",
-      "type": "project",
-      "archiveOrder": 13,
-      "title": { "en": "RafaBot!", "es": "RafaBot!" },
-      "tags": ["project", "AI", "chatbot", "RAG", "interactive portfolio"],
-      "technologies": ["React", "Node.js", "OpenAI API", "Pinecone"],
-      "sections": [
-        {
-          "id": "overview",
-          "topic": "AI-powered portfolio chatbot and RAG application",
-          "text": {
-            "en": "RafaBot is Rafa's AI-powered chatbot that helps portfolio visitors explore his professional experience, technical skills, projects, and background in an engaging, interactive way. It combines traditional web development with AI and retrieval-augmented generation to demonstrate how conversational interfaces can improve information discovery.",
-            "es": "RafaBot es el chatbot impulsado por IA de Rafa que ayuda a los visitantes de su portafolio a explorar su experiencia profesional, habilidades técnicas, proyectos y trayectoria de una forma atractiva e interactiva. Combina el desarrollo web tradicional con IA y generación aumentada por recuperación para demostrar cómo las interfaces conversacionales pueden mejorar el descubrimiento de información."
+            "en": "Rafa designed a structured workflow for creating professional websites with Codex, Google Stitch, and specialized AI agents. Each agent handles a focused stage, from organizing client requirements and preparing design directions to turning an approved design into a technical plan. Agents pass their results through shared documents, with human approval required before each stage.",
+            "es": "Rafa diseñó un flujo de trabajo estructurado para crear sitios web profesionales con Codex, Google Stitch y agentes de IA especializados. Cada agente se encarga de una etapa específica, desde organizar los requisitos del cliente y preparar direcciones de diseño hasta convertir un diseño aprobado en un plan técnico. Los agentes comparten sus resultados mediante documentos, con aprobación humana antes de cada etapa."
           }
         }
       ]

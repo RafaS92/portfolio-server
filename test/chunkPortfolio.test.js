@@ -111,8 +111,8 @@ test("every project has a unique archiveOrder importance ranking", () => {
     [
       { id: "loadbalancer", archiveOrder: 10 },
       { id: "scraper", archiveOrder: 11 },
-      { id: "website-creation-workflow", archiveOrder: 12 },
-      { id: "rafaBot", archiveOrder: 13 },
+      { id: "rafaBot", archiveOrder: 12 },
+      { id: "website-creation-workflow", archiveOrder: 13 },
       { id: "rafaglot", archiveOrder: 14 },
     ],
   );

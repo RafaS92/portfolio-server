@@ -498,7 +498,7 @@ test("project recommendations follow archiveOrder instead of similarity", () => 
 
   assert.deepEqual(
     retrievalPolicy.prioritizeProjectHitsByArchiveOrder(hits).map((hit) => hit.item_id),
-    ["loadbalancer", "scraper", "website-creation-workflow", "rafaBot"],
+    ["loadbalancer", "scraper", "rafaBot", "website-creation-workflow"],
   );
 });
 
@@ -581,8 +581,8 @@ test("project discovery retrieves wider candidates and gives generation the four
   const rankedIds = [
     "loadbalancer",
     "scraper",
-    "website-creation-workflow",
     "rafaBot",
+    "website-creation-workflow",
   ];
   const retrievedHits = [...rankedIds].reverse().map((itemId, index) => ({
     id: `${itemId}-overview-en`,
