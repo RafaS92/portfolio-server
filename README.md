@@ -387,3 +387,7 @@ and evaluation-only behavior in `src/evaluation`.
 - [Chunking strategy](docs/chunking-strategy.md)
 - [Pinecone RAG workflow](docs/pinecone-rag-v2.md)
 - [Chat API details](docs/rag-v2-chat-api.md)
+
+## Recommendation service
+
+See the [reviews server setup and commands](src/reviews-server/README.md) for submissions, avatars, translations, and invitation links.

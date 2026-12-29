@@ -10,6 +10,7 @@ const root = path.resolve(
 );
 const sourceRoot = path.join(root, "src");
 const allowedDependencies = new Map([
+  ["reviews-server", new Set(["reviews-server"])],
   ["platform", new Set(["platform"])],
   ["portfolio", new Set(["platform", "portfolio"])],
   ["chat", new Set(["platform", "portfolio", "chat"])],
@@ -18,11 +19,14 @@ const allowedDependencies = new Map([
 ]);
 const importPattern = /(?:from\s+|import\s*\()(["'])(\.{1,2}\/[^"']+)\1/g;
 
+const isJavaScriptModule = (name) => /\.m?js$/.test(name);
+
 function collectJavaScriptFiles(directory) {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    if (entry.name === "node_modules") return [];
     const entryPath = path.join(directory, entry.name);
     if (entry.isDirectory()) return collectJavaScriptFiles(entryPath);
-    return entry.isFile() && entry.name.endsWith(".js") ? [entryPath] : [];
+    return entry.isFile() && isJavaScriptModule(entry.name) ? [entryPath] : [];
   });
 }
 
@@ -44,7 +48,7 @@ test("source folders contain cohesive modules rather than a single file", () => 
 
   for (const directory of sourceDirectories) {
     const modules = fs.readdirSync(directory)
-      .filter((entry) => entry.endsWith(".js"));
+      .filter((entry) => isJavaScriptModule(entry));
     assert.ok(
       modules.length >= 2,
       `${path.relative(root, directory)} must contain at least two modules`,
@@ -77,7 +81,7 @@ test("source module graph has no circular dependencies", () => {
     files.map((file) => [
       file,
       getImports(file)
-        .map((dependency) => dependency.endsWith(".js") ? dependency : `${dependency}.js`)
+        .map((dependency) => isJavaScriptModule(dependency) ? dependency : `${dependency}.js`)
         .filter((dependency) => sourceFiles.has(dependency)),
     ]),
   );

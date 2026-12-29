@@ -53,7 +53,9 @@ const readinessCheck = createReadinessCheck({
   pineconeClient,
   logger,
 });
-const app = createApp({ config, logger, chatService, readinessCheck });
+const { createReviewsHandler } = await import("./src/reviews-server/handler.mjs");
+const reviewsHandler = createReviewsHandler(config.CORS_ALLOWED_ORIGINS, config.NODE_ENV);
+const app = createApp({ config, logger, chatService, readinessCheck, reviewsHandler });
 
 const server = app.listen(config.PORT, config.HOST, () => {
   logger.info("server_started", {

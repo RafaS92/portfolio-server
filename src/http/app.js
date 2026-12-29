@@ -15,13 +15,15 @@ class CorsOriginError extends Error {
   }
 }
 
-export function createApp({ config, logger, chatService, readinessCheck }) {
+export function createApp({ config, logger, chatService, readinessCheck, reviewsHandler }) {
   const app = express();
   const allowedOrigins = new Set(config.CORS_ALLOWED_ORIGINS);
 
   app.disable("x-powered-by");
   if (config.TRUST_PROXY) app.set("trust proxy", 1);
   app.use(requestId);
+  // Reviews read raw upload streams and invitation URLs contain private tokens.
+  if (reviewsHandler) app.use(reviewsHandler);
   app.use(createRequestLogger(logger));
   app.use(
     cors({

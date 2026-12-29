@@ -1,0 +1,29 @@
+{
+  "fields": {
+    "displayName": {
+      "limit": 100,
+      "required": true
+    },
+    "relationship": {
+      "limit": 150,
+      "required": true
+    },
+    "title": {
+      "limit": 150,
+      "required": false
+    },
+    "organization": {
+      "limit": 200,
+      "required": false
+    },
+    "oneWord": {
+      "limit": 80,
+      "required": true
+    },
+    "recommendation": {
+      "limit": 5000,
+      "required": true
+    }
+  },
+  "oneWordPattern": "\\s*\\p{L}[\\p{L}\\p{M}]*(?:['\u2019\\-]\\p{L}[\\p{L}\\p{M}]*)*\\s*"
+}
