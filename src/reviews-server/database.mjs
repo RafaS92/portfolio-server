@@ -1,5 +1,5 @@
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
-import { DynamoDBDocumentClient, GetCommand, PutCommand, TransactWriteCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
+import { DynamoDBDocumentClient, GetCommand, PutCommand, ScanCommand, TransactWriteCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
 import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 
@@ -78,6 +78,44 @@ export async function getReview(reviewId) {
     return { ...Item, order: defaultOrder };
   }
   return Item;
+}
+
+// Reviews has a reviewId partition key and no priority index. A scan page
+// can contain zero matches even when later pages contain approved reviews.
+export async function listTestimonials(language, client = db) {
+  let cursor;
+  let selected = [];
+  do {
+    const page = await client.send(new ScanCommand({
+      TableName: tableName,
+      FilterExpression: '#status = :approved AND (attribute_not_exists(#type) OR #type <> :invite)',
+      ProjectionExpression: 'reviewId, createdAt, #order, displayName, organization, avatar, #original, #content',
+      ExpressionAttributeNames: {
+        '#status': 'status', '#type': 'type', '#order': 'order', '#original': 'original', '#content': 'content',
+      },
+      ExpressionAttributeValues: { ':approved': 'approved', ':invite': 'invitation' },
+      ExclusiveStartKey: cursor,
+    }));
+    for (const item of page.Items || []) {
+      const copy = item.content?.[language] || item.original;
+      if (!copy?.recommendation || !item.displayName) continue;
+      selected.push({
+        priority: validOrders.has(item.order) ? item.order : defaultOrder,
+        createdAt: item.createdAt || '',
+        testimonial: {
+          id: item.reviewId, name: item.displayName, title: copy.title || copy.relationship || '',
+          organization: item.organization || '', oneWord: copy.oneWord || '', quote: copy.recommendation,
+          avatar: item.avatar?.kind === 'gallery' ? { kind: 'gallery', id: item.avatar.id }
+            : item.avatar?.kind === 'photo' ? { kind: 'photo', thumbnail: item.avatar.thumbnail } : null,
+        },
+      });
+    }
+    selected.sort((a, b) => a.priority - b.priority || a.createdAt.localeCompare(b.createdAt)
+      || a.testimonial.id.localeCompare(b.testimonial.id));
+    selected = selected.slice(0, 10);
+    cursor = page.LastEvaluatedKey;
+  } while (cursor);
+  return selected.map(entry => entry.testimonial);
 }
 
 export async function claimTranslation(reviewId, attempt) {

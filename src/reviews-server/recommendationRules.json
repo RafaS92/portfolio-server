@@ -25,5 +25,5 @@
       "required": true
     }
   },
-  "oneWordPattern": "\\s*\\p{L}[\\p{L}\\p{M}]*(?:['\u2019\\-]\\p{L}[\\p{L}\\p{M}]*)*\\s*"
+  "oneWordPattern": "\\s*\\S+\\s*"
 }

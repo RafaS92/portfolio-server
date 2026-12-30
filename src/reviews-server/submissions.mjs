@@ -34,13 +34,12 @@ export async function receiveSubmission(req, res, invitationId) {
     if (!oneWord.test(review.oneWord)) return res.writeHead(422).end();
 
     const avatar = review.avatar;
-    if (avatar != null) {
-      const gallery = avatar.kind === 'gallery' && /^(women|men)-(0[1-9]|10)$/.test(avatar.id);
-      const photo = avatar.kind === 'photo' && typeof avatar.thumbnail === 'string'
-        && avatar.thumbnail.length <= 256 * 1024 && /^data:image\/png;base64,[A-Za-z0-9+/]+=*$/.test(avatar.thumbnail);
-      if (!gallery && !photo) return res.writeHead(422).end();
-      review.avatar = gallery ? { kind: 'gallery', id: avatar.id } : { kind: 'photo', thumbnail: avatar.thumbnail };
-    }
+    if (!avatar) return res.writeHead(422).end();
+    const gallery = avatar.kind === 'gallery' && /^(women|men)-(0[1-9]|10)$/.test(avatar.id);
+    const photo = avatar.kind === 'photo' && typeof avatar.thumbnail === 'string'
+      && avatar.thumbnail.length <= 256 * 1024 && /^data:image\/png;base64,[A-Za-z0-9+/]+=*$/.test(avatar.thumbnail);
+    if (!gallery && !photo) return res.writeHead(422).end();
+    review.avatar = gallery ? { kind: 'gallery', id: avatar.id } : { kind: 'photo', thumbnail: avatar.thumbnail };
   } catch {
     return res.writeHead(400).end();
   }

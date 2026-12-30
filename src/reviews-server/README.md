@@ -42,6 +42,18 @@ its top-level `order` attribute as a **Number**. Use `1` for the first group,
 `2` for the middle group, or `3` for the last group. New recommendations
 start at `2`. The server also reads a missing or invalid value as `2`.
 
+## Public testimonials
+
+The homepage calls `GET /api/testimonials?lang=en` or `?lang=es`.
+Only recommendation records with the top-level string `status` set to
+`approved` are eligible. New submissions remain pending until reviewed.
+The response contains a `testimonials` array with at most ten entries, ordered
+by priority group, then oldest submission, then review ID. It uses the original
+text when the requested translation is unavailable. An empty list hides the
+section on the homepage. The service identity needs `dynamodb:Scan` on
+the Reviews table. The existing partition key requires scanning all pages
+before the first ten can be selected globally.
+
 ## Issue a review invitation
 
 From the repository root, run `npm run --silent reviews:invite` with your

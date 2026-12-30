@@ -1,6 +1,6 @@
 import { avatarEndpoint } from './avatar.mjs';
 
-import { getReview, invitationKey } from './database.mjs';
+import { getReview, invitationKey, listTestimonials } from './database.mjs';
 import { receiveSubmission } from './submissions.mjs';
 
 export function createReviewsHandler(allowedOrigins, environment) {
@@ -8,15 +8,16 @@ export function createReviewsHandler(allowedOrigins, environment) {
   const generateAvatar = avatarEndpoint(process.env);
 
   return async (req, res, next) => {
+    const testimonials = req.url.split('?', 1)[0] === '/api/testimonials';
     const invite = /^\/api\/invitations\/([A-Za-z0-9_-]{43})$/.exec(req.url);
-    if (req.url !== '/api/avatar' && !(req.url === '/api/submissions' && environment !== 'production') && !invite) {
+    if (req.url !== '/api/avatar' && !(req.url === '/api/submissions' && environment !== 'production') && !invite && !testimonials) {
       return next();
     }
-    if (!origins.has(req.headers.origin)) {
+    if (!(testimonials && !req.headers.origin) && !origins.has(req.headers.origin)) {
       res.writeHead(403).end();
       return;
     }
-    res.setHeader('Access-Control-Allow-Origin', req.headers.origin);
+    if (req.headers.origin) res.setHeader('Access-Control-Allow-Origin', req.headers.origin);
     res.setHeader('Vary', 'Origin');
     if (req.method === 'OPTIONS') {
       res.writeHead(204, {
@@ -24,6 +25,19 @@ export function createReviewsHandler(allowedOrigins, environment) {
         'Access-Control-Allow-Headers': 'Content-Type, Idempotency-Key',
       }).end();
       return;
+    }
+    if (testimonials) {
+      if (req.method !== 'GET') return res.writeHead(405, { Allow: 'GET' }).end();
+      const language = new URL(req.url, 'http://localhost').searchParams.get('lang') ?? 'en';
+      if (!['en', 'es'].includes(language)) return res.writeHead(400).end();
+      try {
+        const testimonials = await listTestimonials(language);
+        return res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
+          .end(JSON.stringify({ testimonials }));
+      } catch (error) {
+        console.error('Testimonial lookup failed:', error.name);
+        return res.writeHead(503).end();
+      }
     }
     if (invite) {
       res.setHeader('Cache-Control', 'no-store');
