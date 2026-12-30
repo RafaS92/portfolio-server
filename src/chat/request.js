@@ -1,4 +1,4 @@
-import { SUPPORTED_LOCALES } from "../portfolio/content.js";
+import { SUPPORTED_LOCALES } from "./portfolio/content.js";
 
 const SUPPORTED_HISTORY_ROLES = new Set(["user", "assistant"]);
 const MAX_MESSAGE_LENGTH = 1_000;

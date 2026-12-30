@@ -4,7 +4,7 @@ import {
   createGroundednessEvaluator,
   scoreGroundednessGrade,
   validateGroundednessGrade,
-} from "../src/evaluation/groundedness.js";
+} from "../src/chat/evaluation/groundedness.js";
 
 function validGrade(overrides = {}) {
   return {

@@ -55,15 +55,15 @@ contain the answer. Response storage is disabled.
 ## Current module map
 
 - `server.js` starts the HTTP server.
-- `src/platform` owns configuration, provider clients, logging, timeouts, and
+- `src/config` owns configuration, provider clients, logging, timeouts, and
   server lifecycle support.
 - `src/http` configures Express and owns routes, request middleware, safe
   errors, rate limiting, and readiness.
 - `src/chat` validates requests, plans retrieval, coordinates answers, and
   builds the grounded OpenAI input.
-- `src/portfolio` loads canonical content, creates localized chunks, and owns
+- `src/chat/portfolio` loads canonical content, creates localized chunks, and owns
   Pinecone synchronization, search, record mapping, and reranking.
-- `src/evaluation` owns offline retrieval, answer, conversation, and
+- `src/chat/evaluation` owns offline retrieval, answer, conversation, and
   groundedness evaluation behavior; the production server does not import it.
 - `scripts/runtime.js` explicitly assembles the dependencies required by live
   Pinecone and OpenAI commands.

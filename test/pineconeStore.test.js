@@ -4,14 +4,14 @@ import { test } from "node:test";
 const {
   createPineconeIndexManager,
 } = await import(
-  "../src/portfolio/pinecone-index.js"
+  "../src/chat/portfolio/pinecone-index.js"
 );
 const {
   createPineconeSearch,
   RERANK_CANDIDATE_TOP_K,
-} = await import("../src/portfolio/pinecone-search.js");
+} = await import("../src/chat/portfolio/pinecone-search.js");
 const { rerankPortfolioHits } = await import(
-  "../src/portfolio/reranker.js"
+  "../src/chat/portfolio/reranker.js"
 );
 
 function createClient(namespace) {

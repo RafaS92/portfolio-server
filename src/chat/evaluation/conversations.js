@@ -1,13 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseChatRequest } from "../chat/request.js";
+import { parseChatRequest } from "../request.js";
 import { evaluateAnswerResult } from "./answers.js";
 
 const moduleDirectory = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_EVAL_PATH = path.resolve(
   moduleDirectory,
-  "../../evals/conversations.json",
+  "../../../evals/conversations.json",
 );
 export const MAX_EVALUATION_HISTORY_MESSAGES = 10;
 const SUPPORTED_LOCALES = new Set(["en", "es"]);

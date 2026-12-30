@@ -1,7 +1,7 @@
 import {
   loadRetrievalEvals,
   scoreRetrievalResults,
-} from "../src/evaluation/retrieval.js";
+} from "../src/chat/evaluation/retrieval.js";
 import { createPineconeRuntime } from "./runtime.js";
 
 const TOP_K = 3;

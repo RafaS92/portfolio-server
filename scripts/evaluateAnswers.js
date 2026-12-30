@@ -3,7 +3,7 @@ import {
   evaluateAnswerResult,
   loadAnswerEvals,
   scoreAnswerResults,
-} from "../src/evaluation/answers.js";
+} from "../src/chat/evaluation/answers.js";
 import { createChatRuntime } from "./runtime.js";
 
 const minimumPassRate = Number.parseFloat(process.env.EVAL_MIN_ANSWER_PASS_RATE ?? "0.9");

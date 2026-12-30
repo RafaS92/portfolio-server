@@ -16,8 +16,8 @@ import {
   isWhyHireQuery,
 } from "../src/chat/retrieval-policy.js";
 import { createChatService } from "../src/chat/service.js";
-import { createPortfolioChunks } from "../src/portfolio/chunks.js";
-import { loadPortfolio } from "../src/portfolio/content.js";
+import { createPortfolioChunks } from "../src/chat/portfolio/chunks.js";
+import { loadPortfolio } from "../src/chat/portfolio/content.js";
 
 const portfolio = loadPortfolio();
 const retrievalPolicy = createRetrievalPolicy({

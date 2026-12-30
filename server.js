@@ -6,19 +6,19 @@ import { createReadinessCheck } from "./src/http/readiness.js";
 import {
   createOpenAIClient,
   createPineconeClient,
-} from "./src/platform/clients.js";
+} from "./src/config/clients.js";
 import {
   loadEnvironment,
   requireEnvironmentVariables,
-} from "./src/platform/config.js";
+} from "./src/config/config.js";
 import {
   createLogger,
   formatStartupBanner,
-} from "./src/platform/logger.js";
-import { createGracefulShutdown } from "./src/platform/server-lifecycle.js";
-import { createPortfolioChunks } from "./src/portfolio/chunks.js";
-import { loadPortfolio } from "./src/portfolio/content.js";
-import { createPineconeSearch } from "./src/portfolio/pinecone-search.js";
+} from "./src/config/logger.js";
+import { createGracefulShutdown } from "./src/config/server-lifecycle.js";
+import { createPortfolioChunks } from "./src/chat/portfolio/chunks.js";
+import { loadPortfolio } from "./src/chat/portfolio/content.js";
+import { createPineconeSearch } from "./src/chat/portfolio/pinecone-search.js";
 
 const config = loadEnvironment();
 requireEnvironmentVariables([

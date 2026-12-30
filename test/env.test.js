@@ -7,7 +7,7 @@ import { test } from "node:test";
 import {
   parseEnvironment,
   validateProductionEnvironment,
-} from "../src/platform/config.js";
+} from "../src/config/config.js";
 
 test("importing configuration does not load dotenv as a side effect", (t) => {
   const workspace = fs.mkdtempSync(path.join(os.tmpdir(), "config-import-"));
@@ -16,7 +16,7 @@ test("importing configuration does not load dotenv as a side effect", (t) => {
   fs.writeFileSync(path.join(workspace, ".env"), "PORT=4567\n");
   t.after(() => fs.rmSync(workspace, { recursive: true, force: true }));
 
-  const configUrl = new URL("../src/platform/config.js", import.meta.url);
+  const configUrl = new URL("../src/config/config.js", import.meta.url);
   const result = spawnSync(
     process.execPath,
     [

@@ -11,7 +11,7 @@ if (!fs.existsSync(filePath)) {
 
 const source = dotenv.parse(fs.readFileSync(filePath));
 const { parseEnvironment, validateProductionEnvironment } = await import(
-  "../src/platform/config.js"
+  "../src/config/config.js"
 );
 
 try {

@@ -1,4 +1,4 @@
-import { loadAnswerEvals } from "../src/evaluation/answers.js";
+import { loadAnswerEvals } from "../src/chat/evaluation/answers.js";
 
 try {
   const evaluations = loadAnswerEvals();

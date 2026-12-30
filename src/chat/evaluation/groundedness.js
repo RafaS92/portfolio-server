@@ -1,4 +1,4 @@
-import { formatRetrievedContext } from "../chat/answer-generator.js";
+import { formatRetrievedContext } from "../answer-generator.js";
 
 export const DEFAULT_GROUNDEDNESS_THRESHOLDS = Object.freeze({
   groundedness: 3,

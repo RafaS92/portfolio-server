@@ -11,7 +11,7 @@ const CONTENT_TYPES = new Set([
 export const SUPPORTED_LOCALES = Object.freeze(["en", "es"]);
 const ITEM_ID_PATTERN = /^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/;
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const portfolioUrl = new URL("../../content/portfolio.json", import.meta.url);
+const portfolioUrl = new URL("../../../content/portfolio.json", import.meta.url);
 
 function assert(condition, message) {
   if (!condition) throw new Error(`Invalid portfolio content: ${message}`);

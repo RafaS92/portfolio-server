@@ -3,7 +3,7 @@ import { createPortfolioChunks } from "../portfolio/chunks.js";
 import { SUPPORTED_LOCALES } from "../portfolio/content.js";
 
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const evalsUrl = new URL("../../evals/retrieval.json", import.meta.url);
+const evalsUrl = new URL("../../../evals/retrieval.json", import.meta.url);
 
 function assert(condition, message) {
   if (!condition) throw new Error(`Invalid retrieval evaluation: ${message}`);

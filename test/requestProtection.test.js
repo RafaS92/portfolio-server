@@ -4,8 +4,8 @@ import { createRateLimiter } from "../src/http/request-middleware.js";
 import {
   OperationTimeoutError,
   withTimeout,
-} from "../src/platform/timeout.js";
-import { createGracefulShutdown } from "../src/platform/server-lifecycle.js";
+} from "../src/config/timeout.js";
+import { createGracefulShutdown } from "../src/config/server-lifecycle.js";
 
 function createResponse() {
   return {

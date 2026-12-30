@@ -97,9 +97,10 @@ disabled.
 ├── src/
 │   ├── http/                 # Express routes, middleware, health, and errors
 │   ├── chat/                 # Request contract, retrieval policy, and generation
-│   ├── portfolio/            # Content, chunks, Pinecone records/search, reranking
-│   ├── platform/             # Config, clients, logging, timeouts, lifecycle
-│   └── evaluation/           # Retrieval, answer, conversation, and judge logic
+│   │   ├── portfolio/            # Content, chunks, Pinecone records/search, reranking
+│   │   └── evaluation/           # Retrieval, answer, conversation, and judge logic
+│   ├── config/               # Config, clients, logging, timeouts, lifecycle
+│   └── reviews-server/       # Reviews API
 ├── evals/                    # Versioned evaluation cases
 ├── scripts/                  # Validation, synchronization, evaluation, release CLIs
 ├── test/                     # Node test runner suite
@@ -109,8 +110,8 @@ disabled.
 The production dependency direction is:
 
 ```text
-http -> chat -> portfolio -> platform
-evaluation -> chat, portfolio, platform
+http -> chat -> portfolio -> config
+evaluation -> chat, portfolio, config
 ```
 
 `server.js` wires the production dependencies together. Live CLI tools use
@@ -249,7 +250,7 @@ returns HTTP `503` when the service cannot handle grounded chat traffic.
 
 ## Configuration
 
-Defaults are defined in `src/platform/config.js` and documented in
+Defaults are defined in `src/config/config.js` and documented in
 `.env.example`.
 
 | Variable | Default | Purpose |
@@ -377,8 +378,8 @@ RELEASE_ENV_FILE=.env.production npm run release:check -- --live
 
 Place behavior in the module that owns it and inject provider dependencies at
 `server.js` or `scripts/runtime.js`. Keep HTTP concerns in `src/http`, chat
-orchestration in `src/chat`, provider record/search details in `src/portfolio`,
-and evaluation-only behavior in `src/evaluation`.
+orchestration in `src/chat`, provider record/search details in `src/chat/portfolio`,
+and evaluation-only behavior in `src/chat/evaluation`.
 
 ## Additional documentation
 

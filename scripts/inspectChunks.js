@@ -1,4 +1,4 @@
-import { createPortfolioChunks } from "../src/portfolio/chunks.js";
+import { createPortfolioChunks } from "../src/chat/portfolio/chunks.js";
 
 const chunks = createPortfolioChunks();
 

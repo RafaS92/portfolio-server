@@ -2,7 +2,7 @@ import {
   evaluateConversation,
   loadConversationEvals,
   scoreConversationResults,
-} from "../src/evaluation/conversations.js";
+} from "../src/chat/evaluation/conversations.js";
 import { createChatRuntime } from "./runtime.js";
 
 const minimumTurnPassRate = Number.parseFloat(

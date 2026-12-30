@@ -1,5 +1,5 @@
-import { requireEnvironmentVariables } from "../platform/config.js";
-import { withTimeout } from "../platform/timeout.js";
+import { requireEnvironmentVariables } from "../config/config.js";
+import { withTimeout } from "../config/timeout.js";
 
 export function createReadinessCheck({
   config,

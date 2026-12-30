@@ -3,7 +3,7 @@ import { once } from "node:events";
 import { after, before, test } from "node:test";
 
 const { createApp } = await import("../src/http/app.js");
-const { parseEnvironment } = await import("../src/platform/config.js");
+const { parseEnvironment } = await import("../src/config/config.js");
 
 const silentLogger = {
   info() {},

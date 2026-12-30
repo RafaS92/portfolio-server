@@ -11,11 +11,11 @@ const root = path.resolve(
 const sourceRoot = path.join(root, "src");
 const allowedDependencies = new Map([
   ["reviews-server", new Set(["reviews-server"])],
-  ["platform", new Set(["platform"])],
-  ["portfolio", new Set(["platform", "portfolio"])],
-  ["chat", new Set(["platform", "portfolio", "chat"])],
-  ["http", new Set(["platform", "chat", "http"])],
-  ["evaluation", new Set(["platform", "portfolio", "chat", "evaluation"])],
+  ["config", new Set(["config"])],
+  ["chat/portfolio", new Set(["config", "chat/portfolio"])],
+  ["chat", new Set(["config", "chat/portfolio", "chat"])],
+  ["http", new Set(["config", "chat", "http"])],
+  ["chat/evaluation", new Set(["config", "chat/portfolio", "chat", "chat/evaluation"])],
 ]);
 const importPattern = /(?:from\s+|import\s*\()(["'])(\.{1,2}\/[^"']+)\1/g;
 
@@ -31,7 +31,7 @@ function collectJavaScriptFiles(directory) {
 }
 
 function getLayer(file) {
-  return path.relative(sourceRoot, file).split(path.sep)[0];
+  return path.relative(sourceRoot, path.dirname(file)).split(path.sep).join("/");
 }
 
 function getImports(file) {
@@ -42,9 +42,7 @@ function getImports(file) {
 }
 
 test("source folders contain cohesive modules rather than a single file", () => {
-  const sourceDirectories = fs.readdirSync(sourceRoot, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => path.join(sourceRoot, entry.name));
+  const sourceDirectories = [...allowedDependencies.keys()].map((layer) => path.join(sourceRoot, layer));
 
   for (const directory of sourceDirectories) {
     const modules = fs.readdirSync(directory)

@@ -7,23 +7,23 @@ service, and utility layers.
 ```text
 server.js / scripts
         |
-        +--> http --------> chat --------> portfolio --------> platform
+        +--> http --------> chat --------> portfolio --------> config
         |
-        +--> evaluation ---> chat/portfolio/platform
+        +--> evaluation ---> chat/portfolio/config
 ```
 
 ## Modules
 
-- `src/platform` contains configuration parsing, provider client factories,
+- `src/config` contains configuration parsing, provider client factories,
   logging, timeouts, and server lifecycle utilities. It cannot depend on a
   feature module.
-- `src/portfolio` owns canonical content loading, semantic chunks, Pinecone
+- `src/chat/portfolio` owns canonical content loading, semantic chunks, Pinecone
   record mapping and synchronization, retrieval, and reranking.
 - `src/chat` owns the API request contract, query policy, answer orchestration,
   prompt construction, and public source mapping.
 - `src/http` adapts the chat feature to Express and owns routes, middleware,
   readiness, request protection, and safe HTTP errors.
-- `src/evaluation` contains offline retrieval, answer, conversation, and model
+- `src/chat/evaluation` contains offline retrieval, answer, conversation, and model
   grading logic. The running server never imports this module.
 
 `server.js` is the production composition root. It loads configuration and
@@ -37,8 +37,8 @@ client as a side effect.
 Dependencies point inward toward stable capabilities:
 
 ```text
-http -> chat -> portfolio -> platform
-evaluation -> chat, portfolio, platform
+http -> chat -> portfolio -> config
+evaluation -> chat, portfolio, config
 ```
 
 Modules use direct file imports rather than barrel files. Production modules

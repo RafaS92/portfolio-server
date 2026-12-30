@@ -4,12 +4,12 @@ import {
   evaluateAnswerResult,
   loadAnswerEvals,
   scoreAnswerResults,
-} from "../src/evaluation/answers.js";
+} from "../src/chat/evaluation/answers.js";
 import {
   DEFAULT_GROUNDEDNESS_THRESHOLDS,
   createGroundednessEvaluator,
   scoreGroundednessGrade,
-} from "../src/evaluation/groundedness.js";
+} from "../src/chat/evaluation/groundedness.js";
 import { createChatRuntime } from "./runtime.js";
 
 function parseRate(name, fallback) {

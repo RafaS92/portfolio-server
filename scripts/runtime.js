@@ -4,15 +4,15 @@ import { createChatService } from "../src/chat/service.js";
 import {
   createOpenAIClient,
   createPineconeClient,
-} from "../src/platform/clients.js";
+} from "../src/config/clients.js";
 import {
   loadEnvironment,
   requireEnvironmentVariables,
-} from "../src/platform/config.js";
-import { createPortfolioChunks } from "../src/portfolio/chunks.js";
-import { loadPortfolio } from "../src/portfolio/content.js";
-import { createPineconeIndexManager } from "../src/portfolio/pinecone-index.js";
-import { createPineconeSearch } from "../src/portfolio/pinecone-search.js";
+} from "../src/config/config.js";
+import { createPortfolioChunks } from "../src/chat/portfolio/chunks.js";
+import { loadPortfolio } from "../src/chat/portfolio/content.js";
+import { createPineconeIndexManager } from "../src/chat/portfolio/pinecone-index.js";
+import { createPineconeSearch } from "../src/chat/portfolio/pinecone-search.js";
 
 export function createPineconeRuntime() {
   const config = loadEnvironment();

@@ -1,10 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { FALLBACK_ANSWERS } from "../chat/answer-generator.js";
+import { FALLBACK_ANSWERS } from "../answer-generator.js";
 
 const moduleDirectory = path.dirname(fileURLToPath(import.meta.url));
-const DEFAULT_EVAL_PATH = path.resolve(moduleDirectory, "../../evals/answers.json");
+const DEFAULT_EVAL_PATH = path.resolve(moduleDirectory, "../../../evals/answers.json");
 const SUPPORTED_LOCALES = new Set(["en", "es"]);
 const LANGUAGE_WORDS = {
   en: new Set(["and", "are", "for", "from", "has", "he", "his", "is", "the", "to", "with", "worked", "built"]),

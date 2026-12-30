@@ -43,23 +43,23 @@ export default [
     },
   },
   restrictLayers(
-    ["src/platform/*.js"],
-    ["../portfolio/*", "../chat/*", "../http/*", "../evaluation/*"],
+    ["src/config/*.js"],
+    ["../chat/**", "../http/*"],
   ),
   restrictLayers(
-    ["src/portfolio/*.js"],
-    ["../chat/*", "../http/*", "../evaluation/*"],
+    ["src/chat/portfolio/*.js"],
+    ["../*.js", "../../http/*", "../evaluation/*"],
   ),
   restrictLayers(
     ["src/chat/*.js"],
-    ["../http/*", "../evaluation/*"],
+    ["../http/*", "./evaluation/*"],
   ),
   restrictLayers(
     ["src/http/*.js"],
-    ["../portfolio/*", "../evaluation/*"],
+    ["../chat/portfolio/*", "../chat/evaluation/*"],
   ),
   restrictLayers(
-    ["src/evaluation/*.js"],
-    ["../http/*"],
+    ["src/chat/evaluation/*.js"],
+    ["../../http/*"],
   ),
 ];

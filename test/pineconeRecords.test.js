@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createPortfolioChunks } from "../src/portfolio/chunks.js";
+import { createPortfolioChunks } from "../src/chat/portfolio/chunks.js";
 import {
   PINECONE_TEXT_FIELD,
   toPineconeRecord,
-} from "../src/portfolio/pinecone-records.js";
+} from "../src/chat/portfolio/pinecone-records.js";
 
 test("portfolio chunks become flat Pinecone integrated-embedding records", () => {
   const chunk = createPortfolioChunks().find(

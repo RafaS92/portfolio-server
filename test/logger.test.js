@@ -4,7 +4,7 @@ import {
   createLogger,
   formatStartupBanner,
   sanitizeLogValue,
-} from "../src/platform/logger.js";
+} from "../src/config/logger.js";
 
 test("startup banner displays a friendly local address in green", () => {
   const banner = formatStartupBanner({

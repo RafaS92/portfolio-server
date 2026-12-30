@@ -107,9 +107,9 @@ Each segment tells you exactly what should be visible while you speak:
 ### Screen direction
 
 - **1:20–1:38 — Primary screen:** open `content/portfolio.json`. Expand one project and point to its bilingual title, technologies, tags, and semantic sections. Do not scroll through the whole file.
-- **1:38–1:52 — Primary screen:** switch to `src/portfolio/content.js`. Highlight the validation loop and one failed-condition message.
-- **1:52–2:08 — Primary screen:** switch to `src/portfolio/chunks.js`. Highlight the deterministic ID: `` `${item.id}-${section.id}-${locale}` ``.
-- **2:08–2:22 — Primary screen:** switch to `src/portfolio/pinecone-index.js`. Highlight stale-ID deletion and the 96-record batch loop.
+- **1:38–1:52 — Primary screen:** switch to `src/chat/portfolio/content.js`. Highlight the validation loop and one failed-condition message.
+- **1:52–2:08 — Primary screen:** switch to `src/chat/portfolio/chunks.js`. Highlight the deterministic ID: `` `${item.id}-${section.id}-${locale}` ``.
+- **2:08–2:22 — Primary screen:** switch to `src/chat/portfolio/pinecone-index.js`. Highlight stale-ID deletion and the 96-record batch loop.
 - **2:22–2:30 — Primary screen:** show a prepared terminal and run `npm run content:validate`. Follow it with the final `Total chunks: 174` line from `npm run chunks:inspect`.
 - **Overlay:** **174 chunks · 87 English · 87 Spanish · deterministic IDs**
 
@@ -127,7 +127,7 @@ Each segment tells you exactly what should be visible while you speak:
 
 ### Screen direction
 
-- **2:30–2:46 — Primary screen:** show only `buildContext` in `src/portfolio/chunks.js`. Highlight title, role, organization, location, and dates as they are added.
+- **2:30–2:46 — Primary screen:** show only `buildContext` in `src/chat/portfolio/chunks.js`. Highlight title, role, organization, location, and dates as they are added.
 - **2:46–3:02 — Primary screen:** move down to `createPortfolioChunks`. Trace one item → one section → two locales.
 - **3:02–3:20 — Primary screen:** use terminal output from `npm run chunks:inspect`. Freeze on one English chunk, then its Spanish partner. Box the context sentence separately from the section body.
 - **3:20–3:30 — Overlay:** **Semantic section · no overlap · avg. 107 tokens · locale isolated**
@@ -143,8 +143,8 @@ Each segment tells you exactly what should be visible while you speak:
 
 ### Screen direction
 
-- **3:30–3:48 — Primary screen:** open `src/portfolio/pinecone-index.js`. Highlight `createIndexForModel`, `llama-text-embed-v2`, and the field map from `text` to `chunk_text`.
-- **3:48–4:05 — Primary screen:** open `src/portfolio/pinecone-records.js`. Use two colored editor highlights: one around `chunk_text`, another around the metadata fields.
+- **3:30–3:48 — Primary screen:** open `src/chat/portfolio/pinecone-index.js`. Highlight `createIndexForModel`, `llama-text-embed-v2`, and the field map from `text` to `chunk_text`.
+- **3:48–4:05 — Primary screen:** open `src/chat/portfolio/pinecone-records.js`. Use two colored editor highlights: one around `chunk_text`, another around the metadata fields.
 - **4:05–4:20 — Primary screen:** return to the left side of `assets/rafabot-rag-architecture.png` and zoom into steps 4–6: records, embeddings, and namespace synchronization.
 - **4:20–4:30 — Overlay:** **Text in → vector created by Pinecone → metadata retained for filtering and sources**
 
@@ -162,8 +162,8 @@ Each segment tells you exactly what should be visible while you speak:
 
 ### Screen direction
 
-- **4:30–4:50 — Primary screen:** open `src/portfolio/pinecone-search.js`. Highlight the locale filter and the logic that expands a normal request to 30 candidates.
-- **4:50–5:12 — Primary screen:** open `src/portfolio/reranker.js`. Highlight the final score formula one term at a time as you name vector score, metadata coverage, body coverage, concept coverage, and focus.
+- **4:30–4:50 — Primary screen:** open `src/chat/portfolio/pinecone-search.js`. Highlight the locale filter and the logic that expands a normal request to 30 candidates.
+- **4:50–5:12 — Primary screen:** open `src/chat/portfolio/reranker.js`. Highlight the final score formula one term at a time as you name vector score, metadata coverage, body coverage, concept coverage, and focus.
 - **5:12–5:28 — Overlay animation:** show **30 candidates → rerank → 3 evidence chunks**. This should be a simple text funnel, not another architecture diagram.
 - **5:28–5:52 — Primary screen:** open `src/chat/retrieval-policy.js`. Highlight the three branches: normal search, broad project discovery, and targeted local selection.
 - **5:52–6:15 — Primary screen:** return to the live chatbot. Ask one follow-up such as “What did he build with it?” and briefly show the earlier user message being sent in the browser network payload.
@@ -224,7 +224,7 @@ Do not put this entire table on screen. Use it to understand the controls, then 
 - **7:38–7:58 — Primary screen:** open `src/http/app.js`. Highlight `app.disable("x-powered-by")`, the exact-origin CORS allowlist, the 32 KB JSON limit, and the limiter attached specifically to `/api/chat`.
 - **7:58–8:15 — Primary screen:** open `src/chat/request.js`. Highlight the 1,000-character message limit, the maximum of 10 history messages, and locale and role validation.
 - **8:15–8:32 — Primary screen:** open `src/http/request-middleware.js`. Follow the flow from the client IP to the in-memory counter and then to the `429` response. Add a small label: **Per-instance protection—not a distributed DDoS defense.**
-- **8:32–8:47 — Split screen:** show `src/platform/timeout.js` beside `src/platform/logger.js`. Highlight `AbortController`, the deadline, and redacted field names. Use arrows labeled **Bound work** and **Protect logs**.
+- **8:32–8:47 — Split screen:** show `src/config/timeout.js` beside `src/config/logger.js`. Highlight `AbortController`, the deadline, and redacted field names. Use arrows labeled **Bound work** and **Protect logs**.
 - **8:47–9:02 — Primary screen:** return to `src/chat/answer-generator.js`. Highlight the untrusted-input instruction, portfolio-only grounding, output limit, and `store: false`.
 - **9:02–9:10 — Primary screen:** show a simple layered-defense graphic with five rings: **Origin → Rate → Input → Retrieval → Generation**. This is the one place where a small custom diagram is more useful than another code file.
 - **Overlay:** **Reduce risk, bound cost, fail safely**
@@ -280,7 +280,7 @@ These are recommendations, not features currently implemented in this repository
 - **9:28–9:43 — Primary screen:** open the readiness implementation in `src/http/`. Highlight the three-second dependency timeout, `503` failure response, 30-second success cache, five-second failure cache, and concurrent-check coalescing. Use `rg "readyz|readiness" src test` before recording to locate the exact current filename.
 - **9:43–9:57 — Split screen:** keep an API response with `x-request-id` on the left and the matching structured JSON log event on the right. Highlight the same ID in both places.
 - **9:57–10:10 — Primary screen:** show the timeout and readiness tests running, then briefly open the assertions that verify safe status codes.
-- **10:10–10:25 — Primary screen:** open `src/platform/server-lifecycle.js` and trace stop-accepting → close-idle → bounded drain. End with a small overlay: **Stateless = no server-owned conversation session between requests.**
+- **10:10–10:25 — Primary screen:** open `src/config/server-lifecycle.js` and trace stop-accepting → close-idle → bounded drain. End with a small overlay: **Stateless = no server-owned conversation session between requests.**
 
 ## 10. Explain evaluation and optimization
 
@@ -297,7 +297,7 @@ These are recommendations, not features currently implemented in this repository
 - **10:25–10:42 — Primary screen:** run `npm test` in a clean terminal and pause on the final passing summary. Record this after verifying the current count; if it changes, say the number shown by the command instead of memorizing 92.
 - **10:42–10:54 — Primary screen:** open `scripts/releaseCheck.js` while `npm run release:check` runs in a small terminal panel. Point to the checks as they complete.
 - **10:54–11:10 — Three quick cuts:** show one representative entry from `evals/retrieval.json`, one from `evals/answers.json`, and one multi-turn case from `evals/conversations.json`. Do not scroll through entire files.
-- **11:10–11:25 — Primary screen:** open `src/evaluation/groundedness.js`. Highlight the evaluated dimensions and the unsupported-claim check.
+- **11:10–11:25 — Primary screen:** open `src/chat/evaluation/groundedness.js`. Highlight the evaluated dimensions and the unsupported-claim check.
 - **11:25–11:40 — Diagram:** return to the retrieval pipeline and animate **30 candidates → reranking → 3 chunks → bounded answer**. Add a feedback arrow from **Evaluation** back to **Retrieval policy**. This final diagram communicates that optimization is evidence-driven.
 
 ## 11. Close with confidence and an honest boundary
@@ -360,9 +360,9 @@ These are recommendations, not features currently implemented in this repository
 | Topic | Repository evidence |
 | --- | --- |
 | Architecture | `README.md`, `docs/ARCHITECTURE.md`, `assets/rafabot-rag-architecture.png` |
-| Content and chunks | `content/portfolio.json`, `src/portfolio/content.js`, `src/portfolio/chunks.js` |
-| Pinecone | `src/portfolio/pinecone-index.js`, `pinecone-records.js`, `pinecone-search.js`, `reranker.js` |
+| Content and chunks | `content/portfolio.json`, `src/chat/portfolio/content.js`, `src/chat/portfolio/chunks.js` |
+| Pinecone | `src/chat/portfolio/pinecone-index.js`, `pinecone-records.js`, `pinecone-search.js`, `reranker.js` |
 | RAG orchestration | `src/chat/retrieval-policy.js`, `service.js`, `answer-generator.js`, `request.js` |
 | HTTP security | `src/http/app.js`, `request-middleware.js`, `chat-route.js` |
-| Platform safeguards | `src/platform/config.js`, `timeout.js`, `logger.js`, `server-lifecycle.js` |
-| Evaluation | `src/evaluation/*`, `evals/*`, `scripts/releaseCheck.js`, `test/*` |
+| Platform safeguards | `src/config/config.js`, `timeout.js`, `logger.js`, `server-lifecycle.js` |
+| Evaluation | `src/chat/evaluation/*`, `evals/*`, `scripts/releaseCheck.js`, `test/*` |

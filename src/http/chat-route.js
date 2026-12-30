@@ -3,7 +3,7 @@ import { ChatValidationError, parseChatRequest } from "../chat/request.js";
 import {
   OperationTimeoutError,
   withTimeout,
-} from "../platform/timeout.js";
+} from "../config/timeout.js";
 
 function safeError(res, status, message, requestId) {
   return res.status(status).json({ error: message, requestId });
