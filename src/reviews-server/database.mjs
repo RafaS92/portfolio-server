@@ -4,6 +4,8 @@ import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 
 const tableName = 'Reviews';
+const defaultOrder = 2;
+const validOrders = new Set([1, 2, 3]);
 const db = DynamoDBDocumentClient.from(new DynamoDBClient({ region: process.env.AWS_REGION || 'us-east-1' }));
 
 export function invitationKey(token) {
@@ -30,7 +32,7 @@ export async function saveOriginal(reviewId, input, invitationId) {
   if (invitationId) fields.invitationId = invitationId;
   const item = {
     reviewId, ...fields, createdAt: new Date().toISOString(),
-    status: 'pending', translation: { status: 'queued' },
+    status: 'pending', order: defaultOrder, translation: { status: 'queued' },
   };
   const put = { TableName: tableName, Item: item, ConditionExpression: 'attribute_not_exists(reviewId)' };
   try {
@@ -72,6 +74,9 @@ export async function getReview(reviewId) {
   const { Item } = await db.send(new GetCommand({
     TableName: tableName, Key: { reviewId }, ConsistentRead: true,
   }));
+  if (Item && Item.type !== 'invitation' && !validOrders.has(Item.order)) {
+    return { ...Item, order: defaultOrder };
+  }
   return Item;
 }
 

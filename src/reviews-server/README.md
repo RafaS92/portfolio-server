@@ -35,6 +35,13 @@ the submission is still accepted. Retry using the same review ID:
 npm run reviews:retry-translation -- <reviewId>
 ```
 
+## Order a recommendation
+
+In DynamoDB, open the recommendation item in the `Reviews` table and edit
+its top-level `order` attribute as a **Number**. Use `1` for the first group,
+`2` for the middle group, or `3` for the last group. New recommendations
+start at `2`. The server also reads a missing or invalid value as `2`.
+
 ## Issue a review invitation
 
 From the repository root, run `npm run --silent reviews:invite` with your
